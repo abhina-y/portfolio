@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abhinay Srivastava — Software Engineer focused on backend systems, APIs, databases, AI and machine learning.">
+  <meta name="theme-color" content="#07090d">
+  <title>Abhinay Srivastava — Software Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07090d;
+      --bg-soft:#0b0e14;
+      --card:rgba(255,255,255,.045);
+      --card-hover:rgba(255,255,255,.07);
+      --text:#f4f7fb;
+      --muted:#9ba6b7;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c8cff;
+      --accent-2:#5eead4;
+      --glow:rgba(124,140,255,.22);
+      --max:1180px;
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:
+        radial-gradient(circle at 78% 8%, rgba(124,140,255,.12), transparent 25rem),
+        radial-gradient(circle at 12% 40%, rgba(94,234,212,.055), transparent 24rem),
+        var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.28;
+      background-image:
+        linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+      background-size:52px 52px;
+      mask-image:linear-gradient(to bottom,black,transparent 80%);
+      z-index:-1;
+    }
+    ::selection{background:var(--accent);color:white}
+    a{color:inherit}
+    .container{width:min(calc(100% - 40px),var(--max));margin:auto}
+
+    /* NAV */
+    nav{
+      position:fixed;
+      top:16px;
+      left:50%;
+      transform:translateX(-50%);
+      width:min(calc(100% - 32px),1080px);
+      z-index:100;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 14px 12px 18px;
+      border:1px solid var(--line);
+      background:rgba(7,9,13,.72);
+      backdrop-filter:blur(18px);
+      border-radius:16px;
+      box-shadow:0 12px 40px rgba(0,0,0,.22);
+    }
+    .brand{
+      text-decoration:none;
+      font-family:"Space Grotesk",sans-serif;
+      font-weight:700;
+      letter-spacing:-.04em;
+      font-size:1rem;
+    }
+    .brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:.82rem;
+      font-weight:600;
+      transition:.2s;
+    }
+    .nav-links a:hover{color:var(--text)}
+    .nav-resume{
+      text-decoration:none;
+      font-size:.78rem;
+      font-weight:700;
+      padding:8px 13px;
+      border:1px solid rgba(124,140,255,.45);
+      border-radius:10px;
+      background:rgba(124,140,255,.09);
+      color:#dfe3ff;
+    }
+
+    /* HERO */
+    #home{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}
+    .status{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:#b7c0cf;
+      font-size:.78rem;
+      font-weight:600;
+      letter-spacing:.03em;
+      padding:7px 11px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.025);
+      margin-bottom:24px;
+    }
+    .status-dot{
+      width:7px;height:7px;border-radius:50%;
+      background:#5eead4;
+      box-shadow:0 0 15px #5eead4;
+    }
+    .hero h1{
+      font-family:"Space Grotesk",sans-serif;
+      font-size:clamp(3.3rem,7vw,6.7rem);
+      line-height:.93;
+      letter-spacing:-.075em;
+      max-width:800px;
+    }
+    .hero h1 .gradient{
+      background:linear-gradient(100deg,#fff 10%,#aab3ff 48%,#70e9d7 92%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero-copy{
+      margin-top:28px;
+      max-width:690px;
+      color:var(--muted);
+      font-size:1.05rem;
+      line-height:1.85;
+    }
+    .hero-copy strong{color:#e5eaf2;font-weight:600}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      text-decoration:none;
+      padding:12px 17px;
+      border-radius:12px;
+      font-size:.82rem;
+      font-weight:700;
+      transition:transform .2s,border-color .2s,background .2s;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      color:#071019;
+      background:linear-gradient(135deg,#a7b0ff,#68e5d4);
+      box-shadow:0 12px 35px rgba(124,140,255,.18);
+    }
+    .btn-secondary{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dce2eb}
+    .hero-side{position:relative}
+    .terminal{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+      box-shadow:0 35px 80px rgba(0,0,0,.32),0 0 70px var(--glow);
+      overflow:hidden;
+      transform:rotate(1.2deg);
+    }
+    .terminal-top{display:flex;align-items:center;gap:7px;padding:15px 17px;border-bottom:1px solid var(--line)}
+    .terminal-top i{width:8px;height:8px;border-radius:50%;background:#647084}
+    .terminal-title{margin-left:6px;color:#697588;font:500 .7rem "Space Grotesk",sans-serif}
+    .terminal-body{padding:25px 23px 28px;font:500 .78rem/2 "Space Grotesk",sans-serif}
+    .code-muted{color:#596578}
+    .code-key{color:#9ea9ff}
+    .code-string{color:#71dfd0}
+    .code-white{color:#dce4ef}
+    .terminal-line{display:block}
+    .terminal-indent{padding-left:20px}
+    .terminal-cursor{display:inline-block;width:7px;height:15px;background:#7c8cff;vertical-align:-3px;animation:blink 1s infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    .stat{
+      padding:15px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:rgba(255,255,255,.025);
+    }
+    .stat strong{display:block;font:700 1.35rem "Space Grotesk",sans-serif}
+    .stat span{display:block;color:#7f8a9b;font-size:.65rem;margin-top:2px}
+
+    /* COMMON */
+    section{padding:105px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+    .eyebrow{
+      color:#8995ff;
+      font:700 .68rem "Space Grotesk",sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      margin-bottom:9px;
+    }
+    h2{
+      font:700 clamp(2rem,4vw,3.1rem)/1 "Space Grotesk",sans-serif;
+      letter-spacing:-.055em;
+    }
+    .section-note{max-width:450px;color:var(--muted);font-size:.88rem;line-height:1.7}
+
+    /* ABOUT */
+    #about{border-top:1px solid var(--line)}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .about-lead{font:500 clamp(1.55rem,3vw,2.35rem)/1.35 "Space Grotesk",sans-serif;letter-spacing:-.045em}
+    .about-lead span{color:#909aff}
+    .about-copy{color:var(--muted);font-size:.93rem;line-height:1.85;margin-top:22px}
+    .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .principle{padding:21px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+    .principle b{display:block;font:600 .92rem "Space Grotesk",sans-serif;margin-bottom:6px}
+    .principle p{color:#8994a5;font-size:.78rem;line-height:1.65}
+
+    /* EXPERIENCE */
+    #experience{background:rgba(255,255,255,.018);border-block:1px solid var(--line)}
+    .experience-card{
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:var(--card);
+      overflow:hidden;
+    }
+    .experience-row{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:28px 30px;border-bottom:1px solid var(--line)}
+    .experience-row:last-child{border-bottom:0}
+    .date{color:#7f8a9b;font:600 .7rem "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+    .role{font:600 1.08rem "Space Grotesk",sans-serif}
+    .company{color:#9ca7ff;font-size:.78rem;font-weight:700;margin-top:2px}
+    .exp-list{margin-top:14px;padding-left:18px;color:#a7b0bf;font-size:.84rem}
+    .exp-list li{margin:7px 0;padding-left:4px}
+
+    /* PROJECTS */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{
+      position:relative;
+      padding:27px;
+      min-height:305px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:
+        radial-gradient(circle at 95% 5%,rgba(124,140,255,.10),transparent 11rem),
+        var(--card);
+      transition:transform .25s,border-color .25s,background .25s;
+      overflow:hidden;
+    }
+    .project:hover{transform:translateY(-5px);border-color:rgba(124,140,255,.35);background:var(--card-hover)}
+    .project.featured{grid-column:span 2;min-height:270px}
+    .project-number{color:#596579;font:700 .68rem "Space Grotesk",sans-serif;letter-spacing:.1em}
+    .project h3{font:600 1.45rem/1.2 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin-top:15px;max-width:600px}
+    .project p{color:#9ba6b7;font-size:.83rem;line-height:1.75;margin-top:13px;max-width:680px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+    .tag{
+      color:#aeb8c7;
+      font-size:.65rem;
+      font-weight:600;
+      padding:5px 9px;
+      border:1px solid var(--line);
+      border-radius:7px;
+      background:rgba(255,255,255,.025);
+    }
+    .project-link{
+      display:inline-flex;
+      margin-top:20px;
+      color:#aeb6ff;
+      text-decoration:none;
+      font-size:.73rem;
+      font-weight:700;
+    }
+    .project-link:hover{color:white}
+    .project-mark{
+      position:absolute;
+      right:24px;top:22px;
+      width:44px;height:44px;
+      border-radius:13px;
+      display:grid;place-items:center;
+      border:1px solid var(--line);
+      color:#b3bbff;
+      font:700 .78rem "Space Grotesk",sans-serif;
+      background:rgba(124,140,255,.06);
+    }
+
+    /* SKILLS */
+    #skills{border-top:1px solid var(--line)}
+    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill-card{padding:23px;border:1px solid var(--line);border-radius:17px;background:var(--card)}
+    .skill-card h3{font:600 .9rem "Space Grotesk",sans-serif;margin-bottom:14px}
+    .skill-card p{color:#929dad;font-size:.78rem;line-height:1.9}
+
+    /* RECOGNITION */
+    #recognition{background:rgba(255,255,255,.018);border-block:1px solid var(--line)}
+    .recognition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .recognition{
+      padding:23px;border:1px solid var(--line);border-radius:17px;background:var(--card)
+    }
+    .recognition strong{font:700 1.55rem "Space Grotesk",sans-serif;display:block}
+    .recognition h3{font:600 .84rem "Space Grotesk",sans-serif;margin:7px 0}
+    .recognition p{color:#828d9e;font-size:.72rem;line-height:1.55}
+
+    /* CONTACT */
+    #contact{text-align:center;padding:130px 0}
+    .contact-box{max-width:760px;margin:auto}
+    .contact-box h2{font-size:clamp(2.7rem,6vw,5.3rem)}
+    .contact-box>p{max-width:570px;margin:20px auto 0;color:var(--muted);font-size:.95rem}
+    .email{
+      display:inline-block;
+      margin:27px 0;
+      color:#dce2ff;
+      text-decoration:none;
+      font:600 clamp(1rem,2vw,1.3rem) "Space Grotesk",sans-serif;
+    }
+    .socials{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+    .socials a{color:#8994a6;text-decoration:none;font-size:.75rem;font-weight:700}
+    .socials a:hover{color:white}
+
+    footer{padding:25px 0 35px;border-top:1px solid var(--line);color:#667184;font-size:.7rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.terminal-cursor{animation:none}}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;gap:45px}
+      .hero-side{max-width:620px}
+      .about-grid{grid-template-columns:1fr;gap:35px}
+      .skill-grid{grid-template-columns:repeat(2,1fr)}
+      .recognition-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:700px){
+      nav{top:9px;width:calc(100% - 18px)}
+      .nav-links{display:none}
+      .nav-resume{padding:7px 10px}
+      .container{width:min(calc(100% - 28px),var(--max))}
+      #home{padding-top:125px}
+      .hero h1{font-size:clamp(3rem,16vw,5rem)}
+      .hero-copy{font-size:.92rem}
+      .quick-stats{grid-template-columns:1fr 1fr}
+      .quick-stats .stat:last-child{grid-column:span 2}
+      section{padding:78px 0}
+      .section-head{display:block}
+      .section-note{margin-top:14px}
+      .experience-row{grid-template-columns:1fr;gap:10px;padding:23px}
+      .projects{grid-template-columns:1fr}
+      .project,.project.featured{grid-column:span 1;min-height:auto}
+      .skill-grid{grid-template-columns:1fr}
+      .recognition-grid{grid-template-columns:1fr 1fr}
+      .principles{grid-template-columns:1fr}
+      #contact{padding:95px 0}
+      .footer-inner{display:block}
+      .footer-inner span{display:block;margin-top:5px}
+    }
+    @media(max-width:430px){
+      .recognition-grid{grid-template-columns:1fr}
+      .hero-actions .btn{width:100%;justify-content:center}
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a class="brand" href="#home">Abhinay<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-resume" href="https://drive.google.com/file/d/1qCSenKEyfvT0UhT6BJuygR9oMLxN84D4/view" target="_blank" rel="noopener">Resume ↗</a>
+  </nav>
+
+  <main>
+    <section id="home">
+      <div class="container hero">
+        <div class="reveal">
+          <div class="status"><span class="status-dot"></span> Open to software engineering opportunities</div>
+          <h1>Building <span class="gradient">systems</span> that solve real problems.</h1>
+          <p class="hero-copy">
+            I'm <strong>Abhinay Srivastava</strong>, an Information Technology student at IIIT Bhopal focused on
+            <strong>backend engineering, software development, and AI/ML</strong>. I enjoy taking an idea all the way
+            from architecture and APIs to databases, intelligent features, and deployment.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my work ↓</a>
+            <a class="btn btn-secondary" href="https://drive.google.com/file/d/1qCSenKEyfvT0UhT6BJuygR9oMLxN84D4/view" target="_blank" rel="noopener">View resume ↗</a>
+            <a class="btn btn-secondary" href="mailto:abhinay.soft06@gmail.com">Let's connect →</a>
+          </div>
+          <div class="quick-stats">
+            <div class="stat"><strong>700+</strong><span>DSA problems</span></div>
+            <div class="stat"><strong>3★</strong><span>CodeChef · 1743 peak</span></div>
+            <div class="stat"><strong>15+</strong><span>REST APIs built</span></div>
+          </div>
+        </div>
+
+        <div class="hero-side reveal">
+          <div class="terminal">
+            <div class="terminal-top">
+              <i></i><i></i><i></i><span class="terminal-title">abhinay@portfolio ~</span>
+            </div>
+            <div class="terminal-body">
+              <span class="terminal-line"><span class="code-muted">$ </span><span class="code-key">whoami</span></span>
+              <span class="terminal-line code-white">Abhinay Srivastava</span>
+              <br>
+              <span class="terminal-line"><span class="code-muted">$ </span><span class="code-key">focus</span></span>
+              <span class="terminal-line terminal-indent"><span class="code-string">"Backend • APIs • Databases"</span></span>
+              <span class="terminal-line terminal-indent"><span class="code-string">"AI/ML • Generative AI"</span></span>
+              <br>
+              <span class="terminal-line"><span class="code-muted">$ </span><span class="code-key">build</span></span>
+              <span class="terminal-line terminal-indent"><span class="code-string">"idea → architecture → deploy"</span></span>
+              <br>
+              <span class="terminal-line"><span class="code-muted">$ </span><span class="code-key">status</span></span>
+              <span class="terminal-line"><span class="code-string">"learning. shipping. improving."</span> <span class="terminal-cursor"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">01 — Profile</div><h2>Engineer with a systems mindset.</h2></div>
+          <p class="section-note">The goal isn't to collect technologies. It's to understand how the pieces work together and ship something reliable.</p>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="about-lead">From <span>backend systems</span> to intelligent applications, I like building end-to-end.</p>
+            <p class="about-copy">
+              My strongest interests sit at the intersection of software engineering and applied AI. I work with
+              REST APIs, authentication, databases, transactions, machine learning pipelines and LLM-powered features,
+              while continuing to strengthen my computer science fundamentals through DSA and systems-oriented projects.
+            </p>
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><b>Backend first</b><p>APIs, authentication, validation, database design, transactions and reliable application logic.</p></div>
+            <div class="principle"><b>Build end-to-end</b><p>Comfortable moving from an idea and architecture through implementation, integration and deployment.</p></div>
+            <div class="principle"><b>AI with purpose</b><p>Using ML and generative AI where they create a meaningful product capability—not just as decoration.</p></div>
+            <div class="principle"><b>Fundamentals matter</b><p>Consistent DSA practice and attention to algorithms, OOP, DBMS and operating-system concepts.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">02 — Experience</div><h2>Where I've worked.</h2></div>
+        </div>
+        <div class="experience-card">
+          <div class="experience-row reveal">
+            <div class="date">Apr 2026 — Jun 2026<br>Remote</div>
+            <div>
+              <div class="role">AI Backend Engineer Intern</div>
+              <div class="company">Codefully</div>
+              <ul class="exp-list">
+                <li>Developed Python-based AI workflows integrating LLM APIs with REST services and structured JSON pipelines for automated contract processing.</li>
+                <li>Implemented retrieval-augmented generation workflows using LangChain and retrieval-based context injection to improve relevance and consistency of LLM-generated outputs.</li>
+                <li>Integrated LLM services into automated backend workflows with prompt templates, input/output validation, exception handling, and dependency API workflows.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="experience-row reveal">
+            <div class="date">Dec 2025 — Feb 2026<br>Remote</div>
+            <div>
+              <div class="role">Software Developer Intern</div>
+              <div class="company">Sypsys Technologies Pvt. Ltd.</div>
+              <ul class="exp-list">
+                <li>Developed 15+ REST APIs using Node.js and MongoDB for scalable data storage and retrieval across three core application modules.</li>
+                <li>Translated Figma designs into responsive React interfaces using Tailwind CSS, integrating Redux Toolkit for state management.</li>
+                <li>Improved API performance by resolving critical bugs, implementing caching mechanisms and optimizing database queries.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">03 — Featured work</div><h2>Projects I'd talk about in an interview.</h2></div>
+          <p class="section-note">A deliberately focused set: backend engineering, full-stack products, and applied machine learning.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project featured reveal">
+            <div class="project-mark">01</div>
+            <div class="project-number">01 / BACKEND SYSTEMS</div>
+            <h3>Ledger-Based Banking System</h3>
+            <p>
+              A backend banking application built around double-entry, ledger-style accounting. Implements
+              ACID-compliant, idempotent fund transfers and secure REST APIs with JWT authentication, bcrypt,
+              session handling and token blacklisting.
+            </p>
+            <div class="tags">
+              <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span>
+              <span class="tag">Mongoose</span><span class="tag">JWT</span><span class="tag">bcrypt</span>
+            </div>
+            <a class="project-link" href="https://github.com/abhina-y/ledger-based-banking-system" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-mark">02</div>
+            <div class="project-number">02 / FULL STACK + AI</div>
+            <h3>MediMeet — Telemedicine Platform</h3>
+            <p>Full-stack telemedicine platform with role-based Admin, Doctor and Patient dashboards, video consultations, credit-based payments, atomic transactions, audit ledger capabilities and AI-assisted symptom analysis.</p>
+            <div class="tags">
+              <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+              <span class="tag">Prisma</span><span class="tag">Clerk</span><span class="tag">Groq AI</span>
+            </div>
+            <a class="project-link" href="https://github.com/abhina-y/medimeet" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-mark">03</div>
+            <div class="project-number">03 / GENERATIVE AI</div>
+            <h3>AI Job Preparation Platform</h3>
+            <p>Full-stack platform that analyzes resumes, surfaces skill gaps, matches resumes against job descriptions and generates role-specific interview preparation using LLM-powered workflows.</p>
+            <div class="tags">
+              <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+              <span class="tag">MongoDB</span><span class="tag">JWT</span><span class="tag">Gemini AI</span>
+            </div>
+            <a class="project-link" href="https://github.com/abhina-y/ai-job-preparation-platform" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-mark">04</div>
+            <div class="project-number">04 / MACHINE LEARNING</div>
+            <h3>Mental Health Score Predictor</h3>
+            <p>End-to-end ML regression application that predicts student mental-health scores from lifestyle and demographic data, evaluated with R², MAE and RMSE and served through a FastAPI inference endpoint.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">FastAPI</span>
+              <span class="tag">Pandas</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <a class="project-link" href="https://github.com/abhina-y/mental-health-score-predictor" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-mark">05</div>
+            <div class="project-number">05 / COMPUTER VISION</div>
+            <h3>Brain Tumour Detection</h3>
+            <p>Computer-vision project focused on MRI-based brain tumour detection using image preprocessing, deep learning and transfer learning. The project reflects my interest in applying ML to practical healthcare and vision problems.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Keras</span>
+              <span class="tag">MobileNetV2</span><span class="tag">OpenCV</span><span class="tag">Streamlit</span>
+            </div>
+            <a class="project-link" href="https://github.com/abhina-y/Brain-Tumor-Detection-MRI" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">04 — Toolkit</div><h2>Technologies I work with.</h2></div>
+          <p class="section-note">Grouped around the kinds of systems I actually build rather than one long keyword wall.</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card reveal"><h3>Languages</h3><p>C · C++ · Python · JavaScript · TypeScript · SQL</p></div>
+          <div class="skill-card reveal"><h3>Backend & APIs</h3><p>Node.js · Express.js · FastAPI · Flask · REST APIs · JWT · Middleware · Validation</p></div>
+          <div class="skill-card reveal"><h3>Databases</h3><p>MongoDB · PostgreSQL · MySQL · Supabase · Mongoose · Prisma</p></div>
+          <div class="skill-card reveal"><h3>AI / Machine Learning</h3><p>Scikit-learn · TensorFlow · Keras · PyTorch · NumPy · Pandas · OpenCV · XGBoost</p></div>
+          <div class="skill-card reveal"><h3>Generative AI</h3><p>LangChain · RAG · Gemini · Groq · LLM APIs · AI application development</p></div>
+          <div class="skill-card reveal"><h3>Frontend, Cloud & Tools</h3><p>React · Next.js · Tailwind CSS · Streamlit · Git · GitHub · Docker · AWS · Azure · MLflow · Postman</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recognition">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">05 — Proof of practice</div><h2>Recognition & problem solving.</h2></div>
+        </div>
+        <div class="recognition-grid">
+          <div class="recognition reveal"><strong>3★</strong><h3>CodeChef</h3><p>Peak rating of 1743 in competitive programming.</p></div>
+          <div class="recognition reveal"><strong>700+</strong><h3>Problems solved</h3><p>Across platforms including LeetCode, CodeChef, GeeksforGeeks and Coding Ninjas.</p></div>
+          <div class="recognition reveal"><strong>#120</strong><h3>Optigo Inter-IIIT</h3><p>Rank secured in the coding contest hosted by IIIT Bhopal.</p></div>
+          <div class="recognition reveal"><strong>Finalist</strong><h3>Hack-O-Sprint 2.0</h3><p>Reached the finals of IIIT Bhopal's internal Smart India Hackathon 2024.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-box reveal">
+        <div class="eyebrow">06 — Contact</div>
+        <h2>Let's build something useful.</h2>
+        <p>Interested in backend engineering, software development, AI/ML or building a product from the ground up? I'd be happy to connect.</p>
+        <a class="email" href="mailto:abhinay.soft06@gmail.com">abhinay.soft06@gmail.com</a>
+        <div><a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=abhinay.soft06@gmail.com&su=Portfolio%20%E2%80%94%20Opportunity%20/%20Collaboration&body=Hi%20Abhinay%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity.%0A%0ABest%20regards%2C%0A" target="_blank" rel="noopener">Start a conversation →</a></div>
+        <div class="socials">
+          <a href="https://github.com/abhina-y" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/abhinay-srivastava-bb0206290/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://leetcode.com/u/Abhinay3180/" target="_blank" rel="noopener">LeetCode ↗</a>
+          <a href="https://www.codechef.com/users/abhin_ay" target="_blank" rel="noopener">CodeChef ↗</a>
+          <a href="https://drive.google.com/file/d/1qCSenKEyfvT0UhT6BJuygR9oMLxN84D4/view" target="_blank" rel="noopener">Resume ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Abhinay Srivastava</span>
+      <span>IIIT Bhopal · Information Technology · Class of 2027</span>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    },{threshold:.08});
+
+    document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
